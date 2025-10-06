@@ -1,0 +1,19 @@
+<?php
+include 'includes/connect.php';
+
+// Kiểm tra xem có yêu cầu xóa không
+if (isset($_GET['id'])) {
+    // Lấy ID cần xóa
+    $id = $_GET['id'];
+
+    $query = "DELETE FROM khoangcach WHERE KC_ID = :id";
+    
+    // Chuẩn bị và thực thi truy vấn
+    $statement = $db->prepare($query);
+    $statement->execute(array(':id' => $id));
+
+    // Chuyển hướng người dùng sau khi xóa thành công
+    header("location:index.php?page=qlkc");
+    exit(); // Đảm bảo không có mã HTML hoặc mã PHP khác được thực thi sau chuyển hướng
+}
+?>
